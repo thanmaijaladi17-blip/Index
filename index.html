@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Rishitha ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(180deg, #ffe6eb, #fff);
+  color: #333;
+  overflow-x: hidden;
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  color: #ff5c8a;
+  animation: float 6s linear infinite;
+  font-size: 22px;
+  z-index: 0;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); opacity: 1; }
+  to { transform: translateY(-10vh); opacity: 0; }
+}
+
+.container {
+  max-width: 420px;
+  margin: auto;
+  padding: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.title {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 600;
+  margin: 30px 0;
+}
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bubble {
+  padding: 14px 18px;
+  border-radius: 20px;
+  max-width: 80%;
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.left {
+  background: #fff;
+  align-self: flex-start;
+}
+
+.right {
+  background: #ff5c8a;
+  color: #fff;
+  align-self: flex-end;
+}
+
+.section {
+  margin-top: 45px;
+  text-align: center;
+}
+
+button {
+  padding: 14px 26px;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.yes {
+  background: #ff4d6d;
+  color: white;
+  margin-right: 10px;
+}
+
+.no {
+  background: #ddd;
+  color: #555;
+}
+
+#finalMessage {
+  display: none;
+  margin-top: 25px;
+  font-size: 20px;
+  color: #ff4d6d;
+  font-weight: 600;
+}
+
+.footer {
+  margin: 60px 0 30px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(10px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="title">
+    Rishitha 💗<br>
+    Distance taught me one thing…<br>
+    You are my favorite person
+  </div>
+
+  <div class="chat" id="chat"></div>
+
+  <div class="section" id="proposalSection" style="display:none;">
+    <h3>So Rishitha… 💍</h3>
+    <p>Will you be mine?</p>
+
+    <button class="yes" onclick="yesClicked()">Yes ❤️</button>
+    <button class="no" onclick="noClicked()">No 🙄</button>
+
+    <div id="finalMessage"></div>
+  </div>
+
+  <div class="footer">
+    Happy Propose Day 💘<br>
+    — Thanmai ❤️
+  </div>
+
+</div>
+
+<script>
+/* Floating hearts */
+for (let i = 0; i < 18; i++) {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+  document.body.appendChild(heart);
+}
+
+/* Chat messages */
+const messages = [
+  { text: "Hey Rishitha 🥰", side: "left" },
+  { text: "I wish I could be right there with you", side: "right" },
+  { text: "Distance isn’t easy…", side: "left" },
+  { text: "But loving you makes it worth everything ❤️", side: "right" },
+  { text: "Every call, every message", side: "left" },
+  { text: "Pulls me closer to you 💗", side: "right" },
+  { text: "So today, I want to ask you something special…", side: "left" }
+];
+
+let index = 0;
+
+function showNextMessage() {
+  const chat = document.getElementById("chat");
+
+  if (index < messages.length) {
+    const bubble = document.createElement("div");
+    bubble.className = "bubble " + messages[index].side;
+    bubble.textContent = messages[index].text;
+    chat.appendChild(bubble);
+    index++;
+    setTimeout(showNextMessage, 1300);
+  } else {
+    document.getElementById("proposalSection").style.display = "block";
+  }
+}
+
+/* Start chat AFTER page loads */
+window.onload = function () {
+  showNextMessage();
+};
+
+function yesClicked() {
+  const msg = document.getElementById("finalMessage");
+  msg.innerHTML = "You just made me the happiest person 🥹❤️<br>I love you, Rishitha ♾️";
+  msg.style.display = "block";
+}
+
+function noClicked() {
+  alert("Wrong answer 😤❤️ Try again, Rishitha!");
+}
+</script>
+
+</body>
+</html>
